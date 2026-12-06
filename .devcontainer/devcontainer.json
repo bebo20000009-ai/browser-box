@@ -1,14 +1,16 @@
 {
   "name": "browser-box",
   "image": "mcr.microsoft.com/devcontainers/python:3.12",
-  "postCreateCommand": "pip install --quiet playwright && python -m playwright install --with-deps chromium && (nohup python3 /workspaces/browser-box/server.py > /tmp/srv.log 2>&1 &)",
+  "postCreateCommand": "pip install --quiet playwright && python -m playwright install --with-deps chromium",
+  "postStartCommand": "(pgrep -f server.py >/dev/null) || (nohup python3 /workspaces/browser-box/server.py > /tmp/srv.log 2>&1 &)",
   "forwardPorts": [
     8080
   ],
   "portsAttributes": {
     "8080": {
       "label": "probe",
-      "onAutoForward": "notify"
+      "visibility": "public",
+      "onAutoForward": "silent"
     }
   }
 }
